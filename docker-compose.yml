@@ -1,0 +1,36 @@
+version: '3.9'
+services:
+  # Placeholder: bạn có thể ghép stack Superdesk official tại đây (api, mongo, postgres, redis, elastic).
+  # superdesk-api:
+  #   image: superdesk/superdesk:latest
+  #   environment: [...]
+  #   ports: ["5000:5000"]
+
+  vault:
+    image: vault:1.15
+    container_name: vault
+    environment:
+      VAULT_DEV_ROOT_TOKEN_ID: root
+      VAULT_DEV_LISTEN_ADDRESS: "0.0.0.0:8200"
+    ports:
+      - "8200:8200"
+    cap_add:
+      - IPC_LOCK
+    restart: unless-stopped
+
+  balance-crawler:
+    build: ./services/crawler
+    container_name: balance-crawler
+    depends_on:
+      - vault
+      # - superdesk-api
+    environment:
+      TZ: Asia/Ho_Chi_Minh
+      LANG: vi_VN.UTF-8
+      SUPERDESK_API: http://superdesk-api:5000/api
+      FEEDS: "https://cafef.vn/trang-chu.rss;https://vietstock.vn/rss/home.rss"
+      CRAWL_INTERVAL: "900"
+      VAULT_ADDR: http://vault:8200
+      VAULT_TOKEN: root
+      VAULT_SECRET_PATH: secret/data/superdesk
+    restart: unless-stopped

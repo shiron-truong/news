@@ -1,0 +1,6 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+.container-balance { @apply max-w-6xl mx-auto px-4; }
+.nav-link { @apply px-3 py-2 rounded-md hover:bg-gray-100 text-sm font-medium text-gray-700; }
+.article-title { @apply text-xl font-semibold text-gray-900 hover:underline; }
+.article-summary { @apply mt-2 text-gray-700 line-clamp-2; }
+.prose-balance { @apply prose prose-lg max-w-none; }
