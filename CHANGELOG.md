@@ -1,4 +1,4 @@
-# CHANGELOG
+# CHANGELOG 
 
 ## [v1.50] - 2025-09-22
 ### Added
